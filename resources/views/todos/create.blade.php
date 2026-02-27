@@ -18,19 +18,43 @@
                         class="text-red-400">*</span></label>
                 <input type="text" name="title" value="{{ old('title') }}" placeholder="What needs to be done?" autofocus
                     class="w-full border rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-violet-400
-                                  {{ $errors->has('title') ? 'border-red-400 bg-red-50' : 'border-gray-300' }}">
+                                              {{ $errors->has('title') ? 'border-red-400 bg-red-50' : 'border-gray-300' }}">
                 @error('title')
                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                 @enderror
             </div>
 
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Notes <span
+                <label class="block text-sm font-medium text-gray-700 mb-1">Details <span
                         class="text-gray-400 font-normal">(optional)</span></label>
-                <textarea name="notes" rows="3" placeholder="Any extra details..."
+                <textarea name="description" rows="3" placeholder="Any extra details..."
                     class="w-full border rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-violet-400
-                                     {{ $errors->has('notes') ? 'border-red-400 bg-red-50' : 'border-gray-300' }}">{{ old('notes') }}</textarea>
-                @error('notes')
+                                                 {{ $errors->has('description') ? 'border-red-400 bg-red-50' : 'border-gray-300' }}">{{ old('description') }}</textarea>
+                @error('description')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Due date <span
+                        class="text-gray-400 font-normal">(optional)</span></label>
+                <input type="date" name="due_date" value="{{ old('due_date') }}"
+                    class="w-48 border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-violet-400
+                                                 {{ $errors->has('due_date') ? 'border-red-400 bg-red-50' : 'border-gray-300' }}">
+                @error('due_date')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Priority</label>
+                <select name="priority"
+                    class="w-48 border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-violet-400 {{ $errors->has('priority') ? 'border-red-400 bg-red-50' : 'border-gray-300' }}">
+                    <option value="low" {{ old('priority') == 'low' ? 'selected' : '' }}>Low</option>
+                    <option value="medium" {{ old('priority', 'medium') == 'medium' ? 'selected' : '' }}>Medium</option>
+                    <option value="high" {{ old('priority') == 'high' ? 'selected' : '' }}>High</option>
+                </select>
+                @error('priority')
                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                 @enderror
             </div>

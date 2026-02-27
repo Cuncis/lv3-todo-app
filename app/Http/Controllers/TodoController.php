@@ -35,7 +35,9 @@ class TodoController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
-            'description' => 'nullable|string|max:1000'
+            'description' => 'nullable|string|max:1000',
+            'due_date' => 'nullable|date',
+            'priority' => 'nullable|in:low,medium,high'
         ]);
 
         Todo::create($validated);
@@ -58,7 +60,9 @@ class TodoController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
-            'description' => 'nullable|string|max:1000'
+            'description' => 'nullable|string|max:1000',
+            'due_date' => 'nullable|date',
+            'priority' => 'nullable|in:low,medium,high'
         ]);
 
         $todo->update($validated);

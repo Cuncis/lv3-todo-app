@@ -26,9 +26,16 @@
 
                 {{-- Title + notes --}}
                 <div class="flex-1 min-w-0">
-                    <p class="font-medium text-gray-900 truncate">{{ $todo->title }}</p>
-                    @if ($todo->notes)
-                        <p class="text-xs text-gray-400 mt-0.5 truncate">{{ $todo->notes }}</p>
+                    <p class="font-medium text-gray-900 truncate">{{ $todo->title }} @if($todo->priority)
+                        <span
+                            class="ml-2 text-xs px-2 py-0.5 rounded-full {{ $todo->priority == 'high' ? 'bg-red-100 text-red-600' : ($todo->priority == 'low' ? 'bg-green-100 text-green-600' : 'bg-yellow-100 text-yellow-600') }}">{{ ucfirst($todo->priority) }}</span>
+                    @endif
+                    </p>
+                    @if ($todo->description)
+                        <p class="text-xs text-gray-400 mt-0.5 truncate">{{ $todo->description }}</p>
+                    @endif
+                    @if ($todo->due_date)
+                        <p class="text-xs text-violet-600 mt-0.5">Due: {{ $todo->due_date->format('M j, Y') }}</p>
                     @endif
                 </div>
 
@@ -74,6 +81,12 @@
 
                     <div class="flex-1 min-w-0">
                         <p class="font-medium text-gray-500 line-through truncate">{{ $todo->title }}</p>
+                        @if ($todo->description)
+                            <p class="text-xs text-gray-400 mt-0.5 truncate">{{ $todo->description }}</p>
+                        @endif
+                        @if ($todo->due_date)
+                            <p class="text-xs text-violet-600 mt-0.5">Due: {{ $todo->due_date->format('M j, Y') }}</p>
+                        @endif
                     </div>
 
                     <form action="{{ route('todos.destroy', $todo) }}" method="POST" onsubmit="return confirm('Move to trash?')">
@@ -96,7 +109,15 @@
             @foreach ($trashed as $todo)
                 <div class="bg-red-50 rounded-xl border border-red-100 px-5 py-4 mb-3 flex items-center gap-4">
 
-                    <p class="flex-1 text-gray-400 text-sm line-through truncate">{{ $todo->title }}</p>
+                    <div class="flex-1">
+                        <p class="text-gray-400 text-sm line-through truncate">{{ $todo->title }}</p>
+                        @if ($todo->description)
+                            <p class="text-xs text-gray-400 mt-0.5 line-through truncate">{{ $todo->description }}</p>
+                        @endif
+                        @if ($todo->due_date)
+                            <p class="text-xs text-violet-600 mt-0.5">Due: {{ $todo->due_date->format('M j, Y') }}</p>
+                        @endif
+                    </div>
 
                     <div class="flex items-center gap-3 flex-shrink-0">
                         {{-- Restore --}}

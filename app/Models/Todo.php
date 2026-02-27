@@ -12,10 +12,13 @@ class Todo extends Model
         'title',
         'description',
         'completed',
+        'due_date',
+        'priority',
     ];
 
     protected $casts = [
         'completed' => 'boolean',
+        'due_date' => 'date',
     ];
 
     public function scopeDone($query)
